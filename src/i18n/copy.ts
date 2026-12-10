@@ -87,6 +87,22 @@ export type Copy = {
 		missingBody: string;
 		fallbackBody: string;
 	};
+	verifyEmail: {
+		title: string;
+		description: string;
+		readyBody: string;
+		confirm: string;
+		notYou: string;
+		confirming: string;
+		confirmedTitle: string;
+		confirmedBody: string;
+		unusableTitle: string;
+		unusableBody: string;
+		failedTitle: string;
+		failedBody: string;
+		retry: string;
+		noScript: string;
+	};
 	deckLink: {
 		title: string;
 		description: string;
@@ -383,6 +399,23 @@ const ptBR: Copy = {
 		computerBody: 'A senha é trocada no app. Abra este e-mail no celular em que o YGO Tracker está instalado e toque no botão de lá.',
 		missingBody: 'Este link está incompleto. Peça um novo no app, na tela de entrar, em "Esqueceu a senha?".',
 		fallbackBody: 'Abra este e-mail no celular em que o YGO Tracker está instalado. Se o link expirou, peça um novo no app.',
+	},
+	verifyEmail: {
+		title: 'Confirme seu e-mail',
+		description: 'Confirme o e-mail da sua conta do YGO Tracker.',
+		readyBody: 'Toque no botão para confirmar o e-mail da sua conta. Depois é só voltar ao app.',
+		confirm: 'Confirmar meu e-mail',
+		notYou: 'Não criou uma conta no YGO Tracker? Feche esta página.',
+		confirming: 'Confirmando seu e-mail…',
+		confirmedTitle: 'E-mail confirmado',
+		confirmedBody: 'Pode voltar ao app. Perfil, decks e coleções públicos, duelos pareados e denúncias já estão liberados.',
+		unusableTitle: 'Este link não pode mais ser usado',
+		unusableBody:
+			'Ele expirou ou já foi usado. Se você já confirmou, é só voltar ao app. Se não, peça um novo e-mail no app, em Configurações, Conta.',
+		failedTitle: 'Não deu para confirmar agora',
+		failedBody: 'Verifique sua conexão e tente de novo.',
+		retry: 'Tentar de novo',
+		noScript: 'Esta página precisa de JavaScript para confirmar seu e-mail.',
 	},
 	deckLink: {
 		title: 'Deck compartilhado',
@@ -683,6 +716,23 @@ const en: Copy = {
 			'Your password is changed in the app. Open this email on the phone where YGO Tracker is installed and tap the button there.',
 		missingBody: 'This link is incomplete. Ask for a new one in the app, on the sign-in screen, under "Forgot password?".',
 		fallbackBody: 'Open this email on the phone where YGO Tracker is installed. If the link has expired, ask for a new one in the app.',
+	},
+	verifyEmail: {
+		title: 'Confirm your email',
+		description: 'Confirm the email of your YGO Tracker account.',
+		readyBody: 'Tap the button to confirm the email of your account. Then just go back to the app.',
+		confirm: 'Confirm my email',
+		notYou: "Didn't create a YGO Tracker account? Close this page.",
+		confirming: 'Confirming your email…',
+		confirmedTitle: 'Email confirmed',
+		confirmedBody: 'You can go back to the app. Your profile, public decks and collections, paired duels and reports are unlocked.',
+		unusableTitle: 'This link can no longer be used',
+		unusableBody:
+			'It expired or was already used. If you already confirmed, just go back to the app. If not, ask for a new email in the app, under Settings, Account.',
+		failedTitle: "Couldn't confirm right now",
+		failedBody: 'Check your connection and try again.',
+		retry: 'Try again',
+		noScript: 'This page needs JavaScript to confirm your email.',
 	},
 	deckLink: {
 		title: 'Shared deck',
