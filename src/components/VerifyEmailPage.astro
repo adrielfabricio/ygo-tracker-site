@@ -1,0 +1,172 @@
+---
+/**
+ * Landing page of the email verification link the reset Worker sends. It confirms the address by
+ * itself, on any device, and only after a tap: mail scanners open links and some run scripts, so a
+ * code applied on load could confirm an address its owner never claimed. The code is read once,
+ * removed from the address bar and sent nowhere but the one Identity Toolkit request; the page's
+ * CSP in public/_headers allows no other connection, and `strict-origin` gives the key's referrer
+ * restriction the origin without the path or the query.
+ *
+ * One page per language and environment: the Worker links to the one of the app's language.
+ */
+import { FIREBASE_WEB_API_KEYS, type FirebaseEnv } from '../config/firebase-web';
+import { COPY } from '../i18n/copy';
+import type { Locale } from '../i18n/locales';
+import Base from '../layouts/Base.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+
+interface Props {
+	env: FirebaseEnv;
+	locale: Locale;
+}
+
+const { env, locale } = Astro.props;
+const dev = env === 'dev';
+const path = { 'pt-br': dev ? '/dev/verify-email' : '/verify-email', en: dev ? '/en/dev/verify-email' : '/en/verify-email' };
+const other: Locale = locale === 'en' ? 'pt-br' : 'en';
+const copy = COPY[locale].verifyEmail;
+const apiKey = FIREBASE_WEB_API_KEYS[env];
+
+if (!apiKey) {
+	console.warn(`[verify-email] FIREBASE_WEB_API_KEYS.${env} is empty: ${path[locale]} cannot confirm emails.`);
+}
+---
+
+<Base locale={locale} title={`${copy.title} | YGO Tracker`} description={copy.description} noindex>
+	<meta slot="head" name="referrer" content="strict-origin" />
+	<Header locale={locale} langHref={path[other]} />
+	<main id="main" class="container verify" data-verify data-state="loading">
+		<section aria-live="polite">
+			<div data-show="ready">
+				<h1 class="title">{copy.title}</h1>
+				<p>{copy.readyBody}</p>
+				<button type="button" class="action" data-confirm>
+					{copy.confirm}
+				</button>
+				<p class="hint">{copy.notYou}</p>
+			</div>
+			<div data-show="confirming">
+				<h1 class="title">{copy.title}</h1>
+				<p>{copy.confirming}</p>
+			</div>
+			<div data-show="confirmed">
+				<h1 class="title">{copy.confirmedTitle}</h1>
+				<p>{copy.confirmedBody}</p>
+			</div>
+			<div data-show="unusable">
+				<h1 class="title">{copy.unusableTitle}</h1>
+				<p>{copy.unusableBody}</p>
+			</div>
+			<div data-show="failed">
+				<h1 class="title">{copy.failedTitle}</h1>
+				<p>{copy.failedBody}</p>
+				<button type="button" class="action" data-confirm>
+					{copy.retry}
+				</button>
+			</div>
+			<noscript>
+				<h1 class="title">{copy.title}</h1>
+				<p>{copy.noScript}</p>
+			</noscript>
+		</section>
+	</main>
+	<Footer locale={locale} />
+</Base>
+
+<script is:inline define:vars={{ apiKey }}>
+	const page = document.querySelector('[data-verify]');
+	if (page) {
+		const params = new URLSearchParams(location.search);
+		const code = params.get('mode') === 'verifyEmail' ? params.get('oobCode') : null;
+		// The code stays in memory only: the address bar, the history and the language switch lose it.
+		if (location.search) history.replaceState(null, '', location.pathname);
+		const setState = (state) => {
+			page.dataset.state = state;
+		};
+		const confirm = async () => {
+			setState('confirming');
+			try {
+				const response = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:update?key=${encodeURIComponent(apiKey)}`, {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ oobCode: code }),
+				});
+				if (response.ok) setState('confirmed');
+				else setState(response.status >= 500 ? 'failed' : 'unusable');
+			} catch {
+				setState('failed');
+			}
+		};
+		if (!code) {
+			setState('unusable');
+		} else if (!apiKey) {
+			setState('failed');
+		} else {
+			page.querySelectorAll('[data-confirm]').forEach((button) => button.addEventListener('click', confirm));
+			setState('ready');
+		}
+	}
+</script>
+
+<style>
+	.verify {
+		display: grid;
+		gap: var(--space-5);
+		max-width: 560px;
+		padding-block: 80px;
+		text-align: center;
+	}
+
+	section,
+	noscript {
+		display: grid;
+		gap: var(--space-3);
+		justify-items: center;
+	}
+
+	.title {
+		font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+	}
+
+	p {
+		color: var(--color-text-secondary);
+	}
+
+	[data-show] {
+		display: none;
+	}
+
+	.verify[data-state='ready'] [data-show='ready'],
+	.verify[data-state='confirming'] [data-show='confirming'],
+	.verify[data-state='confirmed'] [data-show='confirmed'],
+	.verify[data-state='unusable'] [data-show='unusable'],
+	.verify[data-state='failed'] [data-show='failed'] {
+		display: grid;
+		gap: var(--space-3);
+		justify-items: center;
+	}
+
+	.action {
+		display: inline-grid;
+		place-items: center;
+		height: 48px;
+		padding: 0 var(--space-4);
+		border: 0;
+		border-radius: var(--radius-button);
+		background: var(--gradient-primary);
+		box-shadow: var(--glow-cta);
+		color: var(--color-on-primary);
+		font: inherit;
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	.action:hover {
+		filter: brightness(1.08);
+	}
+
+	.hint {
+		font-size: 0.875rem;
+	}
+</style>

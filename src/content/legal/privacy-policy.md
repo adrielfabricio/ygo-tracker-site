@@ -5,7 +5,7 @@ description: 'How YGO Tracker handles your data: what the app collects, what it 
 
 # Privacy Policy — YGO Tracker
 
-**Last updated**: 2026-11-23
+**Last updated**: 2026-12-09
 
 ## Who we are
 
@@ -18,13 +18,17 @@ and operated by Adriel Fabrício.
 it. If you sign in with Google or Apple, we receive the identifier and email that provider
 shares with us. We never receive or store your password for those providers.
 
+**Email confirmation.** An account created with an email and a password confirms that the address is its own before it can use anything other users see (a profile and username, public decks and collections, paired duels and reports). The app asks our email service, a Cloudflare Worker, to send a confirmation link to the account's address; the Worker takes the account from your sign-in token, never from what the app sends. To limit how many emails one account can ask for, the Worker keeps a counter with your account identifier and the day, which is deleted after two days. The link opens a page of this website that confirms the address with Google Firebase when you tap its button; the code in the link goes nowhere else.
+
+**Linked sign-in methods.** In the app's settings you can link Google (and Apple on iOS) to your account, or unlink them while another way to sign in remains. Linking stores that provider's identifier and the email it shares with us, as signing in with it does; unlinking removes them from your account. Unlinking Apple also revokes the app's access to your Apple ID.
+
 **Your collection data.** Decks, deck cards, set collections, ownership state, and wishlist
 entries that you create in the app. Card details such as name and artwork reference are stored
 alongside your entries so the app works offline.
 
 **Public profile, duels and scoreboard.** Each account has a username and a duelist name. Your profile is private by default: only you see it. If you make it public, other signed-in users can see your username, your duelist name, the badges you earned (which ones and when), your scoreboard (how many duels you played, won and lost) and any deck or collection you chose to make public. When you pair with another player at the same table, the app stores one duel record shared by the two of you: both usernames and duelist names as they were then, the outcome, both final Life Point totals and the date. Only the two players can read it. A duel counts on the scoreboard only after the other player confirms it, and it then adds to both players' scoreboards. A scoreboard never goes down. The names in a duel record stay as they were when the duel was recorded, even if either player later changes them or makes their profile private.
 
-**Username.** You choose your username when you sign up, or right after your first Google or Apple sign-in. An account that never chose one gets one built from the part of its email address before the @ (or a random one for an Apple private relay address); you see it on your profile, others see it only if you make your profile public, and your first change after that is free. To keep usernames unique, the app stores a record of each username with the account identifier it belongs to. Any signed-in user can read that record, even while your profile is private: it shows only that the username is taken and which account identifier holds it. Other signed-in users can find a public profile by typing the start of its username; private profiles and profiles hidden by moderation never show up.
+**Username.** You choose your username when you sign up (an email account keeps that choice on your device until it confirms its address, then claims it), or right after your first Google or Apple sign-in. An account that never chose one gets one built from the part of its email address before the @ (or a random one for an Apple private relay address); you see it on your profile, others see it only if you make your profile public, and your first change after that is free. To keep usernames unique, the app stores a record of each username with the account identifier it belongs to. Any signed-in user can read that record, even while your profile is private: it shows only that the username is taken and which account identifier holds it. Other signed-in users can find a public profile by typing the start of its username; private profiles and profiles hidden by moderation never show up.
 
 **Public decks and collections.** Nothing you track is public unless you choose so. While your profile is public you can make a deck or a collection public, and the app then keeps a public copy of it with its name, its cover artwork, its description (decks) or kind (collections), and its cards as references: the card identifier, artwork and printing code of each one, plus the quantity and section (Main, Extra or Side) for a deck, or the rarity and whether you have the card for a collection. The copy never holds card names or card text, prices, the copies you own of a deck's cards, notes, or any link. Other users see card names and text from the card catalog, in their own language, not from your account. Other signed-in users can open the copy, and copy it into their own account, only while the deck or collection is public and your profile is public and not hidden by moderation; you are not told when someone copies it, and nothing in your account changes. Making the deck or collection private, or deleting it, deletes its copy, and making your profile private takes every copy out of view at once.
 
@@ -58,8 +62,8 @@ The card catalog (the name and text of every card in your language, and an index
 
 Reports go through the moderation Worker (Cloudflare) to Firestore, and the emails about them, to the moderator and to the owner of hidden content, go through Brevo.
 
-When you ask to reset your password, your email address goes through a Cloudflare Worker to
-Brevo, which delivers the reset message from no-reply@ygotracker.app. The address is used only
+When you ask to reset your password, or to confirm your email, your email address goes through a Cloudflare Worker to
+Brevo, which delivers the message from no-reply@ygotracker.app. The address is used only
 to send that message.
 
 Purchases are verified with RevenueCat, which receives your account identifier and the receipt

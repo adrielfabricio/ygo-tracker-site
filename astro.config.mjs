@@ -35,7 +35,12 @@ export default defineConfig({
 	],
 	integrations: [
 		sitemap({
-			filter: (page) => !page.endsWith('/download') && !page.endsWith('/404') && !page.endsWith('/reset-password') && !page.endsWith('/d'),
+			filter: (page) =>
+				!page.endsWith('/download') &&
+				!page.endsWith('/404') &&
+				!page.endsWith('/reset-password') &&
+				!page.endsWith('/verify-email') &&
+				!page.endsWith('/d'),
 			// Same pairs as the hreflang tags in Base.astro; pages without a translation get no alternates.
 			serialize(item) {
 				const path = new URL(item.url).pathname.replace(/(.)\/$/, '$1');
