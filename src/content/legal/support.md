@@ -5,11 +5,11 @@ description: 'Get help with YGO Tracker: contact, Lifetime Access, offline use, 
 
 # Support — YGO Tracker
 
-**Last updated**: 2026-11-23
+**Last updated**: 2026-12-15
 
 ## Get in touch
 
-Questions, bugs, or suggestions: **adrielfabricio.dev@gmail.com**
+Questions, bugs, or suggestions: **support@ygotracker.app**
 
 I reply within a few business days. It helps a lot if you mention your device, the app version
 (Settings → About → Version), and what you were doing when the problem showed up.
@@ -44,6 +44,12 @@ Some things need a connection: searching for new cards (the card itself comes fr
 ### I cannot find a card in search
 
 Search looks the name up in a list of every card in English and Portuguese that the app downloads and keeps on your device, so you can type either name, then fetches the card from the public YGOPRODeck database. That list is refreshed every week, so a card released in the last few days may not show up yet, and some cards have no Portuguese name: if the Portuguese name finds nothing, try the English one.
+
+### My set is not in Add collection
+
+The set list comes from the public YGOPRODeck database, plus a few sets it does not list yet that we add ourselves (in December 2026: Speed Duel: Battle City Finals, Speed Duel GX: Midterm Destruction and Speed Duel Tournament Pack 7). Search by the set name or its code (for example SBC2). Cards the database does not have yet, such as some new Speed Duel Skill Cards, are left out of a set until it adds them.
+
+If your set does not show up, tap **Didn't find your set? Let us know** below the search: it opens an email to support with what you searched for, so we can add it. Meanwhile, you can build a custom collection with the cards you own.
 
 ### Are the prices real market values?
 
@@ -108,4 +114,5 @@ questions I would ask.
 
 YGO Tracker is a fan-made project with no affiliation, sponsorship, or endorsement from Konami.
 Card names, artwork, and trademarks belong to their respective owners. Card data comes from the
-public YGOPRODeck API and may be incomplete or out of date.
+public YGOPRODeck API, and the lists of the few sets it does not have yet are adapted from
+[Yugipedia](https://yugipedia.com) (CC BY-SA 4.0); both may be incomplete or out of date.

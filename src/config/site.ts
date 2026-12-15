@@ -2,7 +2,7 @@ import type { Locale } from '../i18n/locales';
 
 export const APP_NAME = 'YGO Tracker';
 export const AUTHOR = 'Adriel Fabrício';
-export const SUPPORT_EMAIL = 'adrielfabricio.dev@gmail.com';
+export const SUPPORT_EMAIL = 'support@ygotracker.app';
 
 /** `ascAppId` in ygo-tracker/eas.json. */
 export const APP_STORE_ID = '6800737945';

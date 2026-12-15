@@ -5,7 +5,7 @@ description: 'The terms for using YGO Tracker, the fan-made app for tracking a p
 
 # Terms of Use — YGO Tracker
 
-**Last updated**: 2026-11-23
+**Last updated**: 2026-12-15
 
 ## Acceptance
 
@@ -72,7 +72,11 @@ may be incomplete or out of date.
 Card text, images, and related Yu-Gi-Oh! trading card game content are copyright 4K Media Inc., a
 subsidiary of Konami Digital Entertainment, Inc. Card data is sourced from the public API at
 [YGOPRODeck](https://ygoprodeck.com) (© 2016–2026 YGOPRODeck), which is likewise not affiliated
-with, endorsed by, or sponsored by Konami.
+with, endorsed by, or sponsored by Konami. The card lists of sets that source does not list yet are
+adapted from [Yugipedia](https://yugipedia.com), licensed under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (see
+[Yugipedia:Licensing](https://yugipedia.com/wiki/Yugipedia:Licensing)); Yugipedia is not affiliated
+with YGO Tracker or Konami either.
 
 ## Availability and warranty
 
@@ -92,4 +96,4 @@ app's release notes. Continuing to use the app after a change means you accept i
 
 ## Contact
 
-Questions about these terms: <adrielfabricio.dev@gmail.com>
+Questions about these terms: <support@ygotracker.app>
