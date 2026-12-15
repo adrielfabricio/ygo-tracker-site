@@ -5,7 +5,7 @@ description: 'How YGO Tracker handles your data: what the app collects, what it 
 
 # Privacy Policy — YGO Tracker
 
-**Last updated**: 2026-12-09
+**Last updated**: 2026-12-15
 
 ## Who we are
 
@@ -58,7 +58,7 @@ Account and collection data is stored in Google Cloud Firestore. Access is restr
 only your signed-in account can read or write your own records, except the public parts described above, which other signed-in users can read only while you keep your profile public. Diagnostics are processed by
 Sentry. Card artwork is served from Cloudflare R2 and involves no personal data.
 
-The card catalog (the name and text of every card in your language, and an index of card names in English and Portuguese used by search) is downloaded from Cloudflare R2 and kept on your device. The files are the same for everyone and the request carries no account information. Card searches are sent to the public YGOPRODeck API, also without any account information.
+The card catalog (the name and text of every card in your language, an index of card names in English and Portuguese used by search, and the list of sets the card database does not have yet) is downloaded from Cloudflare R2 and kept on your device. The files are the same for everyone and the request carries no account information. Card searches are sent to the public YGOPRODeck API, also without any account information.
 
 Reports go through the moderation Worker (Cloudflare) to Firestore, and the emails about them, to the moderator and to the owner of hidden content, go through Brevo.
 
@@ -113,4 +113,4 @@ release notes.
 
 ## Contact
 
-Questions about this policy: adrielfabricio.dev@gmail.com
+Questions about this policy: support@ygotracker.app
